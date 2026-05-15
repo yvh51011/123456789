@@ -3,42 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>할일 관리</title>
+    <title>영어 학습 플래시카드</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>📝 할일 관리</h1>
-            <p class="subtitle">오늘 해야 할 일을 기록하세요</p>
-        </header>
+    <main class="app">
+        <section class="hero" aria-labelledby="pageTitle">
+            <p class="eyebrow">Daily English Practice</p>
+            <h1 id="pageTitle">영어 학습 플래시카드</h1>
+            <p class="subtitle">카드를 눌러 뜻과 예문을 확인하고, 아는 단어를 체크해보세요.</p>
+        </section>
 
-        <div class="input-section">
-            <input 
-                type="text" 
-                id="todoInput" 
-                placeholder="새로운 할일을 입력하세요..." 
-                autocomplete="off"
-            >
-            <button id="addBtn" class="add-btn">추가</button>
-        </div>
+        <section class="study-panel" aria-label="영어 단어 카드">
+            <div class="progress-row">
+                <span id="cardCounter">1 / 8</span>
+                <span id="knownCounter">알고 있는 단어 0개</span>
+            </div>
 
-        <div class="filter-section">
-            <button class="filter-btn active" data-filter="all">전체</button>
-            <button class="filter-btn" data-filter="active">진행중</button>
-            <button class="filter-btn" data-filter="completed">완료</button>
-        </div>
+            <div class="progress-bar" aria-hidden="true">
+                <div id="progressFill"></div>
+            </div>
 
-        <ul id="todoList" class="todo-list"></ul>
+            <button id="flashcard" class="flashcard" type="button" aria-label="카드 뒤집기">
+                <span class="card-face card-front">
+                    <span class="card-label">Word</span>
+                    <strong id="word">confident</strong>
+                    <span id="pronunciation" class="pronunciation">/ˈkɑːnfɪdənt/</span>
+                    <small>클릭해서 뜻 보기</small>
+                </span>
+                <span class="card-face card-back">
+                    <span class="card-label">Meaning</span>
+                    <strong id="meaning">자신감 있는</strong>
+                    <span id="example" class="example">She felt confident before the presentation.</span>
+                    <small>다시 클릭하면 단어로 돌아갑니다</small>
+                </span>
+            </button>
 
-        <div class="footer">
-            <span id="todoCount">0개의 할일</span>
-            <button id="clearCompleted" class="clear-btn">완료된 항목 삭제</button>
-        </div>
-    </div>
+            <div class="controls" aria-label="카드 조작">
+                <button id="prevBtn" class="secondary-btn" type="button">이전</button>
+                <button id="knowBtn" class="primary-btn" type="button">알아요</button>
+                <button id="nextBtn" class="secondary-btn" type="button">다음</button>
+            </div>
+        </section>
 
-    <!-- Firebase SDK -->
-    <script type="module" src="script.js"></script>
+        <section class="word-list" aria-labelledby="listTitle">
+            <div class="section-heading">
+                <h2 id="listTitle">오늘의 단어</h2>
+                <button id="resetBtn" class="text-btn" type="button">학습 기록 초기화</button>
+            </div>
+            <ul id="wordList"></ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
-
