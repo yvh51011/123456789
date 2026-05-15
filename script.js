@@ -156,7 +156,9 @@ document.addEventListener("keydown", (event) => {
         moveCard(1);
     }
 
-    if (event.key === " " || event.key === "Enter") {
+    const shouldFlipCard = event.target === document.body || event.target === flashcard;
+
+    if ((event.key === " " || event.key === "Enter") && shouldFlipCard) {
         event.preventDefault();
         flashcard.classList.toggle("flipped");
     }
